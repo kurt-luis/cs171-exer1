@@ -23,9 +23,31 @@ void queryDevice()
 	cout << "==================================================================\n";
 }
 
+void randomizeElements(float *mat, int n)
+{
+	random_device rd;
+	mt19937 gen(rd());
+
+	uniform_real_distribution<float> dist(0.0f, 100.0f);
+
+	for (int i = 0; i < n * n; i++)
+	{
+		mat[i] = dist(gen);
+	}
+}
+
 int main()
 {
     queryDevice();
+
+    int N = 4096;
+
+	float *A_h = new float[N * N];
+	float *B_h = new float[N * N];
+	float *C_h = new float[N * N];
+
+	randomizeElements(B_h, N);
+	randomizeElements(C_h, N);
 
 	return 0;
 }
